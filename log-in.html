@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>log-in</title>
+</head>
+<link rel="stylesheet" href="log-in.css">
+<body>
+    <div class="wrapper">
+        <form action="" id="loginForm">
+            <h1>Login</h1>
+            <div class="input-box">
+                <input type="text" placeholder="Username" id="username" required>
+                <i class="bx bxs-user"></i>
+            </div>
+            <div class="input-box">
+                <input type="password" placeholder="password" id="password" required>
+                <i class="bx bxs-lock-alt"></i>
+            </div>
+            <div class="remember-forgot">
+                <label><input type="checkbox">Remember me</label>
+                <a href="#">forgot password</a>
+            </div>
+            <button type="submit" class="btn" id="ax" onclick="chat()">Login</button>
+            <div class="register-link">
+                <p id="a">Don't have an account <a href="#">register</a> </p>
+                <p id="errorMessage"></p>
+            </div>
+        </form>
+    </div>
+        <script>
+        const un = "mahmoud"
+        const pass = "12345678"
+        var ax = document.getElementById("ax")
+        var a = document.getElementById("a")
+        a.style.backgroundColor="#00000000"
+
+
+        document.getElementById('loginForm').addEventListener('submit', function(event) {
+            event.preventDefault(); // Prevent default form submission
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const errorMessage = document.getElementById('errorMessage');
+            
+            // Basic client-side validation
+
+            if (username === '' || password === '') {
+                errorMessage.textContent = 'Please enter both username and password.';
+                return;
+            }
+
+    // Simulate a simple authentication (replace with actual backend logic)
+    if (username === un && password === pass) {
+        errorMessage.textContent = ''; // Clear any previous error
+        a.innerText=("hello " + username);
+        console.log("2132155")
+        window.URL("index.html")
+        // Redirect or perform other actions upon successful login
+    } else {
+        errorMessage.textContent = 'Invalid username or password.';
+        a.innerText=("Don't have an account")
+    }
+});
+function chat(){
+    if (username === un && password === pass){
+        console.log("2132155")
+        window.URL=("index.html")
+    }
+}
+    </script>
+</body>
+</html>
